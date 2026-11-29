@@ -203,7 +203,18 @@ Increased category-card icon size from 33 → 42 in `#drawCategoryCard`, and nud
 
 Bumped again to **50px** (with number baseline shifted down and headline start size 46) so icons read more clearly on the grid cards.
 
+## 2026-11-29 — README refresh and GitHub upload
 
+Updated `README.md` to match the current project:
 
+- Replaced machine-specific `cd` paths with generic `path/to/emsStats` clone instructions.
+- Documented `js/icons.js` and `js/canvas-utils.js` in the project layout and category-icon note.
+- Added `DEVELOPMENT_JOURNAL.md` to the layout tree.
+
+Added `.gitignore` for `.DS_Store` and local backup zip files.
+
+Created GitHub repository `st20medic/emsStats` and pushed the initial commit.
+
+Note: early `gh` auth attempts failed with `Post https://api.github.com/graphql: Forbidden` because the agent sandbox blocked the GitHub API; auth and push succeeded once commands ran unsandboxed.
 
 
