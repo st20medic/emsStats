@@ -1,0 +1,344 @@
+/* Lincoln EMS Monthly Statistics — admin tool layout */
+
+@font-face {
+  font-family: Montserrat;
+  src: url('../assets/fonts/Montserrat-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url('../assets/fonts/Montserrat-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url('../assets/fonts/Montserrat-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url('../assets/fonts/Montserrat-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: GreatVibes;
+  src: url('../assets/fonts/GreatVibes-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --navy: #0a2342;
+  --navy-deep: #07182c;
+  --ems-blue: #1d6fe8;
+  --ems-blue-hover: #1558c0;
+  --red: #d32f2f;
+  --page: #eef3f8;
+  --card: #ffffff;
+  --line: #d7e0ea;
+  --text: #12233a;
+  --muted: #5b6b80;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(10, 35, 66, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Montserrat, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background:
+    linear-gradient(180deg, rgba(10, 35, 66, 0.18), rgba(238, 243, 248, 0.92) 180px),
+    url('../assets/images/wv-mountains.jpg') center top / cover no-repeat fixed,
+    var(--page);
+}
+
+/* --- Site header ----------------------------------------------------- */
+
+.site-header {
+  background: linear-gradient(180deg, var(--navy-deep), var(--navy));
+  color: #fff;
+}
+
+.site-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-logo {
+  height: 64px;
+  width: auto;
+  max-width: min(640px, 72vw);
+  object-fit: contain;
+}
+
+.site-tagline {
+  margin: 0;
+  font-family: GreatVibes, Georgia, serif;
+  font-size: 28px;
+  line-height: 1.15;
+  text-align: right;
+  color: #fff;
+}
+
+/* --- Page layout ----------------------------------------------------- */
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 2fr) minmax(360px, 3fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.form-card,
+.preview-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.form-card {
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.preview-card {
+  padding: 22px 22px 28px;
+  position: sticky;
+  top: 20px;
+}
+
+h1, h2 {
+  margin: 0;
+  color: var(--navy);
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.lede {
+  margin: 6px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 38ch;
+}
+
+/* --- Form fields ----------------------------------------------------- */
+
+.date-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.stack-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+}
+
+.stat-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+input[type='number'],
+select {
+  width: 100%;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+}
+
+input[type='number']:focus,
+select:focus {
+  outline: 2px solid rgba(29, 111, 232, 0.35);
+  border-color: var(--ems-blue);
+}
+
+input[type='number'] {
+  text-align: left;
+}
+
+/* --- Actions --------------------------------------------------------- */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-primary {
+  background: var(--ems-blue);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(29, 111, 232, 0.28);
+}
+
+.btn-primary:hover {
+  background: var(--ems-blue-hover);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--navy);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover {
+  background: #f5f8fb;
+}
+
+.status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* --- Preview --------------------------------------------------------- */
+
+.preview-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--navy-deep);
+}
+
+.preview-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Responsive: stack form, preview, then download controls --------- */
+
+@media (max-width: 960px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-card {
+    display: contents;
+  }
+
+  .form-main,
+  .preview-card,
+  .actions {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+  }
+
+  .form-main { order: 1; }
+  .preview-card { order: 2; }
+  .actions { order: 3; }
+
+  .site-logo { height: 48px; }
+  .site-tagline { font-size: 22px; }
+}
+
+@media (max-width: 640px) {
+  .page { padding: 16px; }
+  .date-fields,
+  .field-row,
+  .action-row {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-tagline { text-align: left; }
+}
